@@ -1,0 +1,11 @@
+const CACHE = 'phobos-d8582cf994b2'
+const FILES = ["./","apple-touch-icon.png","icon-192.png","icon-512.png","manifest.webmanifest","assets/index-BC7WpGPd.js","assets/APEv2Parser-iaXnQZri.js","assets/AbstractID3v1Parser-C8kWfqxx.js","assets/AiffParser-BmFJsduB.js","assets/AmrParser-BO6_K1ij.js","assets/App-ClHfXDsO.js","assets/AsfParser-BXN6VlqQ.js","assets/BasicParser-BCzNoyoO.js","assets/CafParser-DSO5I60Y.js","assets/DsdiffParser-BAy0_lhG.js","assets/DsfParser-D5dhJo6B.js","assets/EmbeddedID3v2-gREEP5gm.js","assets/FlacParser-VGs25Ukg.js","assets/FlacStream-DFDUG90h.js","assets/FlacToken-CsfoYqYI.js","assets/FrameParser-BgtVR8Xr.js","assets/ID3v1Parser-B5okb5iP.js","assets/ID3v2Parser-DbA_jpJe.js","assets/MP4Parser-Du4BnxYN.js","assets/MatroskaParser-CQIXSh2M.js","assets/MpegParser-Cv0EgZEg.js","assets/MusepackParser-UMgfiqXd.js","assets/OggParser-CqIU9Jed.js","assets/SphericalVideo-CKbxCUFV.js","assets/TokenizerView-D5Q8HKTu.js","assets/VorbisTag-DsdSuBKm.js","assets/WavPackParser-Cnvu3Oh4.js","assets/WaveChunk-B4w-pTjs.js","assets/WaveParser-B7ohp7JD.js","assets/flac-_CfwK4D1.js","assets/rolldown-runtime-BLXQ4ufn.js","assets/state-Ds8Y40YU.js","assets/index-B0WNY5q0.css","assets/schibsted-grotesk-extra-wght-normal-j49gjj8G.woff2","assets/schibsted-grotesk-latin-ext-wght-normal-CL5Yooja.woff2","assets/schibsted-grotesk-latin-wght-normal-CoU9bHbl.woff2"]
+self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())))
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('phobos-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())))
+self.addEventListener('fetch', (e) => {
+  const url = new URL(e.request.url)
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('.mp3')) return
+  // The newest page when there is a connection, the saved one when there isn't.
+  if (e.request.mode === 'navigate') e.respondWith(fetch(e.request).catch(() => caches.match('./', { ignoreVary: true })))
+  else e.respondWith(caches.match(e.request, { ignoreVary: true }).then((hit) => hit ?? fetch(e.request)))
+})
