@@ -1,7 +1,6 @@
 {
   "name": "Phobos",
   "short_name": "Phobos",
-  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
