@@ -1,22 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="system">
   <head>
     <meta charset="utf-8" />
     <title>Phobos</title>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#15171c" />
+    <meta name="theme-color" content="#1d2027" />
+    <!-- iPhones colour the strip behind the clock from the first thing drawn there, and keep it. So the theme is set before anything is drawn. -->
+    <script>
+      try { document.documentElement.dataset.theme = localStorage.getItem('phobos-theme') || 'system' } catch { /* starts on the phone's own theme */ }
+    </script>
+    <style>:root{--first:#fff}:root[data-theme=dark]{--first:#1d2027}@media (prefers-color-scheme:dark){:root[data-theme=system]{--first:#1d2027}}:root,body,#clock-strip{background:var(--panel,var(--first))}#clock-strip{height:max(env(safe-area-inset-top), 12px);z-index:6;pointer-events:none;position:fixed;inset:0 0 auto}</style>
     <meta name="apple-mobile-web-app-title" content="Phobos" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" href="./icon-192.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' ws: data: https:; media-src 'self' blob:; img-src 'self' data: blob: https:" />
-    <script type="module" crossorigin src="./assets/index-DhaRz0D4.js"></script>
+    <script type="module" crossorigin src="./assets/index-DIzquCiU.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-Dyonx7Pj.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-NRajO5hG.css">
   </head>
   <body>
+    <div id="clock-strip" aria-hidden="true"></div>
     <div id="root"></div>
   </body>
 </html>
